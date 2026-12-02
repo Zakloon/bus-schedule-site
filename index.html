@@ -190,6 +190,10 @@ footer a{color:var(--ink);text-underline-offset:3px}
   .sheet-close{width:50px; height:50px; font-size:18px}
 }
 
+/* Fade-in for a new section */
+@keyframes viewIn { from { opacity: 0; } to { opacity: 1; } }
+#app.view-in { animation: viewIn 350ms ease-out both; }
+
 /* Long words (route names, stop names) wrap inside the screen instead of pushing the page sideways. */
 #page{overflow-wrap:anywhere;min-width:0}
 
@@ -574,11 +578,25 @@ function renderFavs(){
     ${favListHTML()}`;
 }
 
+/* Smooth transitions: the content fades in when the section changes, and the page glides to the top.
+   Changes inside one section (day, direction, stops) re-render without animation or scrolling. */
+let lastView = null;
+function switchView(key){
+  if (key === lastView) return false;
+  lastView = key;
+  app.classList.remove("view-in");
+  void app.offsetWidth;
+  app.classList.add("view-in");
+  return true;
+}
+function scrollTop(){
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
 function render(){
   const r = currentRoute();
-  if (r){ renderRoute(r); window.scrollTo(0, 0); return; }
-  if (location.hash === "#favs") renderFavs(); else renderIndex();
-  window.scrollTo(0, 0);
+  if (r){ renderRoute(r); if (switchView("route-" + r.id)) scrollTop(); return; }
+  if (location.hash === "#favs"){ renderFavs(); if (switchView("favs")) scrollTop(); }
+  else { renderIndex(); if (switchView("index")) scrollTop(); }
 }
 
 /* Changes to dropdowns and buttons. */
