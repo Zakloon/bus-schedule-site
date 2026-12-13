@@ -1,12 +1,13 @@
 /* Offline mode for BusMUPAT. Online, files come from the network and the cache is refreshed;
    offline, the last cached copy is used. Bump CACHE when the list of files changes. */
-const CACHE = "busmupat-v2";
+const CACHE = "busmupat-v3";
 const FILES = [
   "./",
   "index.html",
   "routes.json",
   "manifest.json",
   "bg.jpg",
+  "banner-creator.jpg",
   "icon-192.png",
   "icon-512.png",
   "apple-touch-icon.png"

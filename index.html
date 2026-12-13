@@ -238,6 +238,25 @@ footer a{color:var(--ink);text-underline-offset:3px}
   .next-line{font-size:18px}
 }
 @media (prefers-reduced-motion: reduce){*{transition:none!important}}
+/* Creator theme: black background, white buttons, and the creator banner photo. Set in settings. */
+:root[data-theme="creator"]{
+  --bg:#000000; --surface:rgba(0,0,0,.88); --field:#0B0B0B; --chip:#0B0B0B;
+  --ink:#FFFFFF; --muted:#B8B8B8; --line:rgba(255,255,255,.22);
+  --accent:#FFFFFF; --accent-ink:#000000; --accent-soft:rgba(255,255,255,.14); --teal:#FFFFFF;
+  color-scheme: dark;
+}
+:root[data-theme="creator"] body{background-image:none}
+:root[data-theme="creator"] .badge{background:#FFFFFF; color:#000; text-shadow:none}
+:root[data-theme="creator"] .seg button[aria-pressed="true"],
+:root[data-theme="creator"] .fav-btn[aria-pressed="true"],
+:root[data-theme="creator"] .hero,
+:root[data-theme="creator"] .trip.next{background:#FFFFFF; color:#000; box-shadow:none}
+:root[data-theme="creator"] .trip.next{border-color:transparent}
+:root[data-theme="creator"] .topnav a{background:#FFFFFF; color:#000; border-color:transparent; box-shadow:none}
+:root[data-theme="creator"] .topnav a:first-child{color:#000}
+.banner .creator-photo{display:none}
+:root[data-theme="creator"] .banner .creator-photo{display:block}
+:root[data-theme="creator"] .banner .photo{display:none}
 </style>
 
 <button type="button" class="gear" id="settings-btn" aria-label="Настройки" title="Настройки">
@@ -268,12 +287,13 @@ footer a{color:var(--ink);text-underline-offset:3px}
       <div class="seg" role="group" aria-label="Тема">
         <button type="button" data-theme-set="dark">Тёмная</button>
         <button type="button" data-theme-set="light">Светлая</button>
+        <button type="button" data-theme-set="creator">creator</button>
       </div>
     </div>
   </div>
 </div>
 <div id="page">
-<header class="banner"><img src="bg.jpg" alt="Фото северного сияния"></header>
+<header class="banner"><img class="photo" src="bg.jpg" alt="Фото северного сияния"><img class="creator-photo" src="banner-creator.jpg" alt="Баннер creator"></header>
 
 <main class="wrap" id="app"><p class="msg">Загружаю расписание…</p></main>
 </div>
@@ -295,7 +315,7 @@ try {
   const saved = JSON.parse(localStorage.getItem("mupat-prefs") || "{}");
   if (SIZES.includes(String(saved.size))) PREFS.size = String(saved.size);
   if (UI_SCALES.includes(String(saved.ui))) PREFS.ui = String(saved.ui);
-  if (saved.theme === "light" || saved.theme === "dark") PREFS.theme = saved.theme;
+  if (["dark", "light", "creator"].includes(saved.theme)) PREFS.theme = saved.theme;
 } catch (e) {}
 function savePrefs(){
   try { localStorage.setItem("mupat-prefs", JSON.stringify(PREFS)); } catch (e) {}
